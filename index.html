@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>heejin_animation</title>
+    <style>
+        * {margin: 0; padding: 0;}
+        li {list-style: none; }
+        a {text-decoration: none; color: #000;}
+        img {vertical-align: top;}
+
+/*     이미지 큰경우    body {overflow: hidden;} */
+
+@font-face {
+    font-family: 'LotteriaChwapttaenggyeo';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/LOTTERIACHAB.woff2') format('woff2');
+    font-weight: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'KerisKeduLine';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-3@1.0/KERISKEDU_Line.woff2') format('woff2');
+    font-weight: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Tmon';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/TmonMonsori.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
+        body {font-family: 'KerisKeduLine'; overflow: hidden;}
+        .bg_box .bg1 img {width: 100%; height: 100vh; object-fit: cover;}
+        /*         .bg_box .bg1 img {width: 100%; height: 100vh; object-fit: cover;} 이미지작은경우 */
+        header {position: absolute; max-width: 1400px; left: 50%; transform: translate(-50%); display: flex; justify-content: space-between; align-items: center; width: 100%; z-index: 3;}
+        header h1 {width: 100px;}
+        header h1 img {width: 100%;}
+        header nav {}
+        header nav .gnb {display: flex;}
+        header nav .gnb li {font-size: 22px; transition: 0.25x; text-shadow: 0 0 20px rgba(0, 0, 0, 1);}
+        header nav .gnb li a {color: #FFF; display: block; padding: 10px 30px;}
+
+        header nav .gnb:hover li {transform: scale(0.9); opacity: 0.7;}
+        header nav .gnb li:hover  {transform: scale(1.1); opacity: 1;}
+        header nav .gnb li:hover a {color: #e4bcbc;}
+
+        .wrap {position: relative;}
+
+        .nabi {position: absolute; bottom: 550px; left: 52%; animation:nabi 5s forwards; transform-origin: center;}
+        .nabi img {width: 200px;}
+        @keyframes nabi {
+            0% {transform: scale(1); opacity: 0;}
+            100% {transform: scale(1.5); opacity: 1;} 
+        }
+
+
+        .fox {width: 100vh; position: absolute; bottom: 0; animation:fox 3s forwards; z-index: 5;}
+        .fox img {width: 200%; }
+        @keyframes fox {
+            0% {bottom: -500px; transform: rotate(120deg) scale(0.1); opacity: 1; }
+            100% {bottom: 500px;transform: rotate(0deg) scale(1); bottom: 0; opacity: 1;} 
+        }
+
+
+        .fox .fox_doongdoong {animation: foxDoong 3s infinite alternate; position: relative;}
+        @keyframes foxDoong {
+            0% {top: 50px;}
+            100% {top: 10px;}
+        }
+
+
+
+        .jewerly {width: 100vh; position: absolute; bottom: 0; left: 770px; bottom: 300px; animation:jewerly 1s forwards;}
+        .jewerly img {width: 100%;}
+        @keyframes jewerly {
+            0% {left: -700px; transform: rotate(90deg) scale(0.1); opacity: 0;}
+            100% {left: 0;transform: rotate(0deg) scale(1); top: 0; opacity: 1;}
+        }
+        
+
+        .textbox {border: 1px solid #000; position: absolute; right: 260px; top: 50%; transform: translateY(-50%); }
+        .textbox ul {display: flex;}
+        .textbox li {font-size: 44px; color: #fff; width: 60px; font-family: 'Tmon';}
+        .textbox li span {display: flex; justify-content: center; align-items: center; padding: 0px 0; animation:text 0.5s forwards; position: relative; opacity: 0;}
+        .textbox li span.mb50 {margin-bottom: 50px;}
+
+        @keyframes text {
+            0% {left: -300px; transform: rotate(40deg) scale(0.1); top: 100px; opacity: 0;}
+
+            100% {left: 0;transform: rotate(0deg) scale(1); top: 0; opacity: 1;}
+        }
+        .textbox li:nth-child(1) span:nth-child(2) {animation-delay:0.1s}
+        .textbox li:nth-child(1) span:nth-child(3) {animation-delay:0.3s}
+        .textbox li:nth-child(1) span:nth-child(4) {animation-delay:0.5s}
+        .textbox li:nth-child(1) span:nth-child(5) {animation-delay:0.7s}
+        .textbox li:nth-child(1) span:nth-child(6) {animation-delay:0.9s}
+        .textbox li:nth-child(1) span:nth-child(7) {animation-delay:1.1s}
+        .textbox li:nth-child(1) span:nth-child(8) {animation-delay:1.3s}
+        .textbox li:nth-child(1) span:nth-child(9) {animation-delay:1.5s}
+        .textbox li:nth-child(1) span:nth-child(10) {animation-delay:1.7s}
+        .textbox li:nth-child(1) span:nth-child(11) {animation-delay:1.9s}
+        .textbox li:nth-child(1) span:nth-child(12) {animation-delay:2.1s}
+        .textbox li:nth-child(1) span:nth-child(13) {animation-delay:2.3s}
+ 
+
+        .textbox li:nth-child(2) span:nth-child(1) {animation-delay:3s}
+        .textbox li:nth-child(2) span:nth-child(2) {animation-delay:3.2s}
+        .textbox li:nth-child(2) span:nth-child(3) {animation-delay:3.4s}
+        .textbox li:nth-child(2) span:nth-child(4) {animation-delay:3.6s}
+        .textbox li:nth-child(2) span:nth-child(5) {animation-delay:3.8s}
+        .textbox li:nth-child(2) span:nth-child(6) {animation-delay:4.0s}
+        .textbox li:nth-child(2) span:nth-child(7) {animation-delay:4.2s}
+        .textbox li:nth-child(2) span:nth-child(8) {animation-delay:4.4s}
+        .textbox li:nth-child(2) span:nth-child(9) {animation-delay:4.6s}
+        .textbox li:nth-child(2) span:nth-child(10) {animation-delay:4.8s}
+        .textbox li:nth-child(2) span:nth-child(11) {animation-delay:5s}
+        .textbox li:nth-child(2) span:nth-child(12) {animation-delay:5.2s}
+
+
+        /* .imgbox {position: absolute; top: 0; left: 0; z-index: 3; width: 100%; height: 100vh; }
+        .imgbox img {width: 100%;}
+        .imgbox .img1 {position: absolute; left: 0;  bottom: 0;}
+        .imgbox .img2 {position: absolute; right: 0;  bottom: 0;} */
+
+
+        .bg_box .bg1 .img0 {width: 100%; height: 100vh;}
+        .bg_box .bg1 .img1 {position: absolute; left: 0; bottom: 0; z-index: 2; animation: flower 5s forwards;}
+        .bg_box .bg1 .img2 {position: absolute; right: 0; bottom: 0; z-index: 2; animation: flower 5s forwards; /*animation-delay: 3s; height: 200%;*/}
+
+        @keyframes flower {
+            0% {height: 150%;}
+            100% {height: 100%;}
+        }
+
+        .effect_box {}
+        .effect_box .effect1 {position: absolute; background: url(images/2_raineffect.png); width: 100%; height: 100vh; left: 0; top: 0; animation:effect1 5s infinite linear; }        
+
+        @keyframes effect1 {
+            0% {background-position: 0 0;}
+            100% {background-position: 0 900px;}
+        }
+
+        .effect_box .effect2 {position: absolute; background: url(images/2_flowereffect-4.png); width: 100%; height: 100vh; left: 0; top: 0; animation:effect2 5s infinite linear; }
+
+        @keyframes effect2 {
+            0% {background-position: 0 0;}
+            /* 100% {background-position: 400px 900px;} */
+            100% {background-position: 1000px 900px;} 
+        }
+
+        .effect_box .effect3 {position: absolute; background: url(images/2_stareffect.png); background-size: 30%; width: 100%; height: 100vh; left: 0; top: 0; animation:effect3 20s infinite linear; }
+
+        @keyframes effect3 {
+            0% {background-position: 0 0;}
+            100% {background-position: 1000px 900px;}
+        }
+
+
+
+    </style>
+</head>
+
+
+
+
+<body>
+    <div class="wrap">
+        <header>
+            <h1><img src="images/logofox.png" alt=""></h1>
+<!--             Silent Shining Night of the Heart -->
+            <nav>
+                <ul class="gnb">
+                    <li><a href="#">HOME</a></li>
+                    <li><a href="#">MOOD</a></li>
+                    <li><a href="#">STORY</a></li>
+                    <li><a href="#">GALLERY</a></li>
+                    <li><a href="#">PLAY</a></li>
+                </ul>
+            </nav>
+            <audio src="audio/music.mp4" controls></audio>
+        </header>
+
+        <div class="nabi"><img src="images/nabi.png" alt=""></div>
+        <div class="fox"><div class="fox_doongdoong"><img src="images/fox_nuki-1.png" alt=""></div></div>
+        <!-- <div class="jewerly"><img src="images/2_jewerly.png" alt=""></div> -->
+
+
+
+        <div class="textbox">
+            <ul>
+                <li>
+                <span>S</span>
+                <span>h</span>
+                <span>i</span>
+                <span>n</span>
+                <span>i</span>
+                <span>n</span>
+                <span>g</span>
+                <span class="mb50"></span>
+                <span>N</span>
+                <span>i</span>
+                <span>g</span>
+                <span>h</span>
+                <span>t</span> 
+                </li>
+
+                <li>
+                <span>o</span>
+                <span>f</span>                   
+                <span class="mb50"></span>
+                <span>t</span>
+                <span>h</span>
+                <span>e</span>
+                <span class="mb50"></span>
+                <span>H</span>
+                <span>e</span>
+                <span>a</span>
+                <span>r</span>
+                <span>t</span>
+                </li>
+            </ul>
+            <!-- <ul>
+                <li>
+                <span>아</span>
+                <span>름</span>
+                <span>답</span>
+                <span>게</span>
+                <span class="mb50"></span>
+                <span>빛</span>
+                <span>나</span>
+                <span>는</span>
+                </li>
+
+                <li>
+                <span>보</span>
+                <span>석</span>
+                <span>이</span>                                  
+                <span class="mb50"></span>
+                <span>가</span>
+                <span>득</span>
+                <span>한</span>
+                <span class="mb50"></span>
+                <span>곳</span>
+                </li>
+            </ul> -->
+            
+        </div>
+
+        <div class="bg_box">
+            <div class="bg1">
+                <img src="images/1_foxbgall.png" alt="" class="img0">
+                <img src="images/1_foxbg1-1.png" alt="" class="img1">
+                <img src="images/1_foxbg2-2.png" alt="" class="img2">
+            </div>
+        </div>
+
+        <!-- <div class="imgbox">
+            <img src="images/1_foxbg1.png" alt="" class="img1">
+            <img src="images/1_foxbg2.png" alt="" class="img2">
+        </div> -->
+
+        <div class="effect_box">
+            <!-- <div class="effect1"></div> -->
+            <div class="effect2"></div>
+            <div class="effect3"></div>
+        </div>
+
+        
+    </div>
+</body>
+</html>
